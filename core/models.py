@@ -135,14 +135,14 @@ def get_gfpgan(weights_dir: str, device: torch.device,
     key = f"gfpgan_{upscale}_{use_bg_upsampler}_{half}"
     with _lock:
         if key not in _loaded:
-            from gfpgan import GFPGANer
-            log.info(f"Loading GFPGAN v1.3  upscale={upscale} half={half}")
+            from gfpgan.utils import GFPGANer
+            log.info(f"Loading GFPGAN v1.4  upscale={upscale} half={half}")
             bg_up = (
                 get_esrgan(weights_dir, device, tile, half)
                 if use_bg_upsampler else None
             )
             inst = GFPGANer(
-                model_path=_weights("GFPGANv1_3.pth", weights_dir),
+                model_path=_weights("GFPGANv1_4.pth", weights_dir),
                 upscale=upscale, arch="clean", channel_multiplier=2,
                 bg_upsampler=bg_up, device=device,
             )
