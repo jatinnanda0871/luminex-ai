@@ -167,7 +167,7 @@ def _stage_postprocess(res: StageResult) -> FinalResult:
     job   = res.job
     prog  = job.progress
     stem  = Path(job.input_path).stem
-    out_p = os.path.join(job.output_dir, f"{stem}_restored.jpg")
+    out_p = os.path.join(job.output_dir, f"{stem}.jpg")
     cmp_p = os.path.join(job.output_dir, f"{stem}_compare.jpg")
 
     fr = FinalResult(
